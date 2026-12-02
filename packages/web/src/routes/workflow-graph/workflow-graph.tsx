@@ -47,6 +47,7 @@ import {
 } from '@/api/client'
 import { queryKeys, useSkills, useWorkflowNodes, useWorkflows } from '@/api/queries'
 import { RUNNER_IDS, type WorkflowGraph, type WorkflowGraphNode } from '@open-mercato/cezar-api-client'
+import { SwitchesButton } from './switches-button'
 import { resolveNodeId } from './node-id'
 import { CenteredState } from '@/components/centered-state'
 import {
@@ -782,6 +783,7 @@ function WorkflowGraphEditor() {
         )}
 
         <div className="ml-auto flex items-center gap-1">
+          <SwitchesButton />
           <Button
             size="sm"
             variant={paletteOpen ? 'primary' : 'ghost'}
