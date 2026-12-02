@@ -169,6 +169,7 @@ import type {
   ValidateWorkflowGraphResponse,
   WorkflowGraph,
   WorkflowNodeCatalogResponse,
+  WorkflowSwitchesResponse,
   SetConfigInput,
   SetConfigResponse,
   SetAgentConfigInput,
@@ -2677,6 +2678,24 @@ export async function getWorkflowNodes(opts?: ReadOptions): Promise<WorkflowNode
   return unwrap(
     await cez.api.v1.p[':projectId'].workflows.nodes.$get({ param: { projectId: queryScope() } }, init(opts)),
     '/workflows/nodes',
+  )
+}
+
+/** On/off values the project's workflow scripts read while tasks run. */
+export async function getWorkflowSwitches(opts?: ReadOptions): Promise<WorkflowSwitchesResponse> {
+  return unwrap(
+    await cez.api.v1.p[':projectId']['workflow-switches'].$get({ param: { projectId: queryScope() } }, init(opts)),
+    '/workflow-switches',
+  )
+}
+
+export async function setWorkflowSwitch(key: string, on: boolean): Promise<WorkflowSwitchesResponse> {
+  return unwrap(
+    await cez.api.v1.p[':projectId']['workflow-switches'][':key'].$put({
+      param: { projectId: queryScope(), key },
+      json: { on },
+    }),
+    `/workflow-switches/${key}`,
   )
 }
 

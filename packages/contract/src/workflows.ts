@@ -273,6 +273,28 @@ export type ValidateWorkflowGraphInput = z.infer<typeof validateWorkflowGraphInp
 export const validateWorkflowGraphResponseSchema = z.object({ issues: z.array(z.string()) });
 export type ValidateWorkflowGraphResponse = z.infer<typeof validateWorkflowGraphResponseSchema>;
 
+/** `GET /workflow-switches` — the on/off values in `.ai/cezar/switches.json` that the project's own
+ *  workflow scripts read while tasks run. `problem` is set when that file cannot be used. */
+export const workflowSwitchesResponseSchema = z.object({
+  switches: z.array(
+    z.object({
+      key: z.string(),
+      on: z.boolean(),
+      label: z.string(),
+      help: z.string().optional(),
+      group: z.string().optional(),
+      /** Worth noticing while it is on (a pause, a hold). */
+      alert: z.boolean().optional(),
+    }),
+  ),
+  problem: z.string().optional(),
+});
+export type WorkflowSwitchesResponse = z.infer<typeof workflowSwitchesResponseSchema>;
+
+/** `PUT /workflow-switches/:key` — flip one switch that is already in the file. */
+export const setWorkflowSwitchInputSchema = z.object({ on: z.boolean() });
+export type SetWorkflowSwitchInput = z.infer<typeof setWorkflowSwitchInputSchema>;
+
 /** `GET /workflows/nodes` — the editor palette's node catalog. */
 export const workflowNodeCatalogResponseSchema = z.object({
   nodes: z.array(

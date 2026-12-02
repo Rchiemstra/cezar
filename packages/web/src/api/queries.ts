@@ -84,6 +84,7 @@ import {
   getUiState,
   getWorkflows,
   getWorkflowNodes,
+  getWorkflowSwitches,
   getWorkspaceConfig,
   getWorkspaceUiState,
   getSkillsUpdate,
@@ -258,6 +259,9 @@ export const queryKeys = {
   },
   get workflows() {
     return [queryScope(), 'workflows'] as const
+  },
+  get workflowSwitches() {
+    return [queryScope(), 'workflow-switches'] as const
   },
   get workflowNodes() {
     return [queryScope(), 'workflow-nodes'] as const
@@ -1681,6 +1685,15 @@ export function useTodos(enabled = true) {
     queryKey: queryKeys.todos,
     queryFn: ({ signal }) => getTodos({ signal }),
     enabled,
+  })
+}
+
+/** The project's workflow switches. The file can also be edited by hand, so an open cockpit looks again. */
+export function useWorkflowSwitches() {
+  return useQuery({
+    queryKey: queryKeys.workflowSwitches,
+    queryFn: ({ signal }) => getWorkflowSwitches({ signal }),
+    refetchInterval: 30_000,
   })
 }
 

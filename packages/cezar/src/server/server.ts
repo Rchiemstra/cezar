@@ -238,6 +238,7 @@ import {
   type WorkflowGraph,
   type WorkflowGraphBody,
 } from '../workflows/graph.ts';
+import { readWorkflowSwitches, setWorkflowSwitch } from '../workflows/switches.ts';
 import {
   QUICK_TASK_WORKFLOW,
   normalizeWorkflowDoc,
@@ -994,6 +995,7 @@ type GraphBodyMatches = [WorkflowGraphBody, z.input<typeof workflowGraphSchema>]
 const graphBodyMatches: GraphBodyMatches = true;
 void graphBodyMatches;
 const validateGraphSchema = z.object({ graph: graphBodySchema });
+const setWorkflowSwitchSchema = z.object({ on: z.boolean() });
 const saveGraphSchema = z.object({
   name: z.string().trim().min(1).max(80),
   description: z.string().max(2_000, 'must be at most 2000 characters').optional(),
@@ -4598,6 +4600,21 @@ export function createAppParts(deps: ServerDeps) {
       }
       track('workflow_saved', { label: 'deleted' }, { sid: deviceSid(c.req.header('x-cezar-sid')) });
       return c.json({ ok: true, path: target });
+    })
+
+    // On/off values the project's own workflow scripts read while tasks run (`switches.ts`).
+    .get('/workflow-switches', (c) => c.json(readWorkflowSwitches(c.get('project').dataDir)))
+    .put('/workflow-switches/:key', jsonZodValidator(setWorkflowSwitchSchema), (c) => {
+      const { dataDir } = c.get('project');
+      const { problem } = readWorkflowSwitches(dataDir);
+      if (problem) return c.json({ error: problem }, 409);
+      const key = c.req.param('key');
+      try {
+        const next = setWorkflowSwitch(dataDir, key, c.req.valid('json').on);
+        return next ? c.json(next) : c.json({ error: `unknown switch: ${key}` }, 404);
+      } catch (err) {
+        return c.json({ error: err instanceof Error ? err.message : String(err) }, 500);
+      }
     })
 
     // Graph workflows (spec 2026-09-30-workflow-node-editor): the palette's node catalog, a

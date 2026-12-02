@@ -36,6 +36,7 @@ import {
 import { GitTabLoadError, GitTabLoading } from '../task-git/git-tab-loading'
 import { RunHeader } from '../task-thread/run-header'
 import { backLanes, closedLabel, edgeStyle, edgeTypes, GraphNodeView } from './graph-node'
+import { SwitchesButton } from './switches-button'
 import { FloatingPanel } from './workflow-graph'
 
 /**
@@ -202,6 +203,7 @@ export function TaskGraphView({ run, embedded = false }: { run: ApiRun; embedded
             <Background variant={BackgroundVariant.Dots} gap={18} size={1} />
             <Controls showInteractive={false} />
           </ReactFlow>
+          <SwitchesButton className="absolute top-3 left-3 border border-border bg-background shadow-xs" />
           {selected && overlay ? (
             <FloatingPanel side="right" label="Node details" title={selected.name ?? selected.id} onClose={() => setSelectedId(null)}>
               <NodeDetails

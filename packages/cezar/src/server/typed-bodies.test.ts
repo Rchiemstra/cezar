@@ -76,6 +76,7 @@ describe('every mutating route carries a typed body into AppType', () => {
     Assert<HasTypedBody<'/api/v1/workflows/parse', '$post'>>,
     Assert<HasTypedBody<'/api/v1/workflows/validate', '$post'>>,
     Assert<HasTypedBody<'/api/v1/workflows/graph', '$post'>>,
+    Assert<HasTypedBody<'/api/v1/workflow-switches/:key', '$put'>>,
     Assert<HasTypedBody<'/api/v1/worktrees/reclaim', '$post'>>,
     Assert<HasTypedBody<'/api/v1/repo/branch', '$post'>>,
     Assert<HasTypedBody<'/api/v1/providers/connect', '$post'>>,
