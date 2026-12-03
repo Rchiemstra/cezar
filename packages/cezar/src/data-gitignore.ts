@@ -37,6 +37,10 @@ export const DATA_GITIGNORE_ENTRIES = [
   'layouts/', // unsent composer text + pasted screenshots (#939) — never in git history
   'todos.json',
   'todos.json.tmp',
+  // Switch positions: flipped from the cockpit while tasks run. Their names (`switch-labels.json`)
+  // are written by the project, like its workflows, and stay committable.
+  'switches.json',
+  'switches.json.*.tmp',
   // Private, per-project MCP servers (spec 2026-10-07-private-project-mcp) — personal tokens.
   'mcp.local.json',
   'mcp.local.json.cez-tmp-*',

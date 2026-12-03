@@ -109,9 +109,10 @@ describe('DATA_GITIGNORE_ENTRIES covers everything cezar writes under .ai/cezar/
     const wanted: readonly string[] = DATA_GITIGNORE_ENTRIES;
     // The deliberate exceptions: entries under this directory built to be COMMITTED, where absence
     // from the ignore list IS the feature. `workflows/` and `skills/` are the project's own
-    // playbooks; `config.json` is the optional per-repo config a team may well want in git; the
+    // playbooks; `switch-labels.json` names the switches those workflows read, and cezar never
+    // writes it; `config.json` is the optional per-repo config a team may well want in git; the
     // `.gitignore` is the file itself, which git has to be able to see.
-    const committable = new Set(['workflows', 'skills', 'config.json', '.gitignore']);
+    const committable = new Set(['workflows', 'skills', 'switch-labels.json', 'config.json', '.gitignore']);
     const missing = [...writtenUnderDataDir()]
       .filter((name) => !committable.has(name))
       .filter((name) => !wanted.includes(name) && !wanted.includes(`${name}/`));
